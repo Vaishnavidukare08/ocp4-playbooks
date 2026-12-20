@@ -25,6 +25,7 @@ proxy_url: ""
 no_proxy: ""
 
 enable_local_registry: false
+use_mirror_registry: false
 
 fips_compliant: false
 

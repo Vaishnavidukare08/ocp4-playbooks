@@ -33,6 +33,8 @@ Role Variables
 | proxy_url                   | no       | ""                                    | Proxy url eg: http://[user:passwd@]server:port (NA when setup_squid_proxy: true)|
 | no_proxy                    | no       | ""                                    | Comma seperated string of domains/cidr to exclude proxy |
 | enable_local_registry       | no       | false                                 | Set to true to enable usage of local registry for restricted network install |
+| use_mirror_registry         | no       | false                                 | Set to true when the local registry is the Red Hat OpenShift Mirror Registry (port 8443) instead of the podman registry (port 5000). Requires `enable_local_registry: true` |
+| mirror_registry_ca_file     | no       | /root/quay-install/quay-rootCA/rootCA.pem | CA certificate of the Mirror Registry on the bastion. Used only when `use_mirror_registry` is true |
 | fips_compliant              | no       | false                                 | Set to true to enable usage of FIPS for OCP deployment |
 | chronyconfig.enabled        | no       | true                                  | Set to true to enable chrony configuration on the bastion node during installation. This also configure the bastion as a NTP server for the cluster. |
 | chronyconfig.content        | no       | ""                                    | List of time NTP servers and options pair (see chronyconfig examples). If empty, bastion will try sync with some default ntp server (internet) AND local HW clock (with higher stratum). |

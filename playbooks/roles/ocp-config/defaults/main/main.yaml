@@ -11,6 +11,10 @@ qe_only_disable_image_policy: false
 proxy_url: ""
 no_proxy: ""
 enable_local_registry: false
+# Set to true when the local registry is the Red Hat OpenShift Mirror Registry (port 8443) instead of the podman registry (port 5000).
+use_mirror_registry: false
+# CA certificate of the Mirror Registry on the bastion. Used only when use_mirror_registry is true.
+mirror_registry_ca_file: /root/quay-install/quay-rootCA/rootCA.pem
 
 chronyconfig:
    enabled: true

@@ -22,12 +22,12 @@
   - name: Wait for local-registry to restart
     wait_for:
       timeout: 15
-  when: enable_local_registry
+  when: enable_local_registry and not use_mirror_registry
 
 - name: Extract OCP4 tools from release image ( local-registry )
   when: enable_local_registry
   shell: |
-    oc adm release extract --tools {{ release_image_override }} --registry-config='{{ ansible_env.HOME }}/.openshift/pull-secret-updated'
+    oc adm release extract --tools {{ release_image_override }} --registry-config='{{ ansible_env.HOME }}/.openshift/pull-secret-updated'{% if use_mirror_registry %} --insecure=true{% endif %}
   args:
     chdir: "{{ tools_dir }}"
 
